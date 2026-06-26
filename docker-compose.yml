@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: traffic_violation_app
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount the database file so violation records persist on the host system
+      - ./traffic_violations.db:/workspace/traffic_violations.db
+      # Mount notification alerts log file
+      - ./notification_alerts.log:/workspace/notification_alerts.log
+      # Mount static snapshots folder for immediate access to violation pictures
+      - ./app/api/static/snapshots:/workspace/app/api/static/snapshots
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped

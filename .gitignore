@@ -1,0 +1,26 @@
+# Virtual environment
+.venv/
+venv/
+ENV/
+
+# Python caching
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# Pytest cache
+.pytest_cache/
+
+# Large files & local files
+*.mp4
+*.db
+*.log
+*.pt
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Ignore generated static snapshots
+app/api/static/snapshots/
+
